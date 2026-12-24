@@ -44,3 +44,24 @@ curl -X POST http://127.0.0.1:8000/lab/message -H 'Content-Type: application/jso
 ```
 
 Учебные обработчики не сохраняют данные.
+
+## Исследование HTTP-запросов
+
+Модуль app/api/http_lab.py содержит учебные обработчики
+GET, POST, PUT и DELETE.
+
+Запуск приложения:
+
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Примеры запросов:
+
+```bash
+curl http://127.0.0.1:8000/lab/message
+
+curl -X POST http://127.0.0.1:8000/lab/message -H 'Content-Type: application/json' --data '{"text":"hello"}'
+```
+
+Учебные обработчики не сохраняют данные.
