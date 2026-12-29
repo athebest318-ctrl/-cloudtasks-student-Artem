@@ -92,3 +92,19 @@ LAB_DB_PASSWORD, DB_HOST, DB_PORT, DB_USER, DB_NAME.
 
 CRUD, валидация и сохранность данных после перезапуска
 проверены. Аутентификация будет реализована позднее.
+
+## CloudTasks 0.3.1: вход и ролевой доступ
+
+Миграция: 002_auth (после 001_stage14). Используются Argon2id и JWT HS256.
+Для запуска нужны прежние параметры БД и отдельный случайный AUTH_SECRET.
+Секреты передаются в окружении, не записываются в Git.
+
+- POST /auth/register — регистрация user.
+- POST /auth/login — вход, Bearer JWT на 30 минут.
+- GET /auth/me — профиль.
+- /tasks — доступ к своим задачам для user, ко всем для admin.
+- GET /admin/users — только admin.
+- python -m scripts.activate_demo — локальная активация прежнего профиля.
+- python -m scripts.promote_admin — локальное назначение admin.
+
+Схемой управляет Alembic. Порт Codespaces оставляется Private.
