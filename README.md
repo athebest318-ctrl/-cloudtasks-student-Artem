@@ -73,3 +73,8 @@ curl -X POST http://127.0.0.1:8000/lab/message -H 'Content-Type: application/jso
 
 Данные хранятся в оперативной памяти.
 Следующий этап — подключение PostgreSQL.
+
+## REST API задач
+
+Документация: [Контракт API](docs/api-tasks.md).
+Задачи хранятся в оперативной памяти.
